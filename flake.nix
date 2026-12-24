@@ -4,9 +4,6 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
     unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
-    # Temporary local vendor: 444f9808's pnpmDeps hash is platform-specific.
-    # Return to github:NousResearch/hermes-agent after upstream fixes the hash.
-    hermes-agent.url = "git+file:///Users/egor/code/hermes-agent-darwin-pnpm-fix";
     home-manager.url = "github:nix-community/home-manager/release-26.05";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
     darwin.url = "github:nix-darwin/nix-darwin/nix-darwin-26.05";
@@ -24,7 +21,6 @@
       self,
       nixpkgs,
       unstable,
-      hermes-agent,
       home-manager,
       darwin,
       niri,
@@ -64,7 +60,7 @@
               home-manager.users.egor = import ./home/home.nix;
 
               home-manager.extraSpecialArgs = {
-                inherit hostName pkgsUnstable hermes-agent;
+                inherit hostName pkgsUnstable;
               };
 
               home-manager.sharedModules = [
@@ -99,7 +95,6 @@
 
             home-manager.extraSpecialArgs = {
               hostName = "macbook-air-m5";
-              inherit hermes-agent;
               pkgsUnstable = pkgsDarwinUnstable;
             };
 
